@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Admin Setup</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .card {
+      width: min(360px, 85%);
+      padding: 28px;
+      background: #1c293b;
+      border-radius: 15px;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border: 0;
+      border-radius: 7px;
+    }
+    button {
+      background: #2878f0;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #message { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Master Admin Setup</h2>
+    <form id="setupForm">
+      <input id="name" value="Master Admin" required>
+      <input id="email" type="email"
+        value="24urme021@aaacet.ac.in" required>
+      <input id="password" type="password"
+        placeholder="Create password (minimum 8 characters)"
+        minlength="8" required>
+      <input id="setupKey" type="password"
+        placeholder="Master Setup Key" required>
+      <button type="submit">Create Master Admin</button>
+    </form>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    document.getElementById("setupForm")
+      .addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const message = document.getElementById("message");
+        message.textContent = "Creating account...";
+
+        try {
+          const response = await fetch(
+            "http://localhost:5000/api/setup/master-admin",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                password: document.getElementById("password").value,
+                setupKey: document.getElementById("setupKey").value
+              })
+            }
+          );
+
+          const result = await response.json();
+          message.textContent = result.message || "Request completed.";
+
+          if (response.ok) {
+            document.getElementById("setupForm").reset();
+          }
+        } catch (error) {
+          message.textContent =
+            "Cannot connect. Make sure your backend is running.";
+        }
+      });
+  </script>
+</body>
+</html>
