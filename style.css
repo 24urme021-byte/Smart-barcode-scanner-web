@@ -1,0 +1,294 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1120;
+  color: #f8fafc;
+  line-height: 1.6;
+}
+
+.header {
+  min-height: 75px;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #101827;
+  border-bottom: 1px solid #263449;
+}
+
+.logo {
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.logo-icon {
+  color: #38bdf8;
+  font-size: 25px;
+  margin-right: 8px;
+}
+
+.header-btn {
+  color: white;
+  text-decoration: none;
+  border: 1px solid #38bdf8;
+  padding: 8px 20px;
+  border-radius: 8px;
+}
+
+.hero {
+  min-height: 490px;
+  padding: 80px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  background: linear-gradient(120deg, #101827, #142d4a);
+}
+
+.hero-content {
+  max-width: 580px;
+}
+
+.tag {
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.15;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  color: #38bdf8;
+}
+
+.hero-content p {
+  color: #b7c5d6;
+  margin-bottom: 30px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: #0284c7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 25px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  background: #0369a1;
+}
+
+.scanner-visual {
+  width: 280px;
+  height: 280px;
+  flex-shrink: 0;
+  border: 1px solid #38bdf8;
+  border-radius: 25px;
+  background: #0b1c31;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 40px #0284c733;
+}
+
+.scan-icon {
+  font-size: 100px;
+  color: #38bdf8;
+}
+
+.scan-line {
+  width: 170px;
+  height: 3px;
+  background: #38bdf8;
+  box-shadow: 0 0 15px #38bdf8;
+}
+
+.scanner-visual p {
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.scanner-visual span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.features {
+  padding: 75px 8%;
+  text-align: center;
+}
+
+.features h2,
+.login-card h2 {
+  font-size: 30px;
+}
+
+.section-subtitle {
+  color: #94a3b8;
+  margin: 8px 0 35px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  background: #131f32;
+  border: 1px solid #263449;
+  border-radius: 15px;
+  padding: 25px 18px;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+}
+
+.feature-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.feature-card h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: #a9b8ca;
+  font-size: 13px;
+}
+
+.login-section {
+  padding: 70px 20px;
+  background: #101827;
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  background: #172338;
+  border: 1px solid #30435b;
+  border-radius: 16px;
+}
+
+.login-card h2 {
+  margin-top: 12px;
+}
+
+.login-card > p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 8px 0 25px;
+}
+
+.login-card label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 13px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px;
+  color: white;
+  background: #0b1120;
+  border: 1px solid #3b4b60;
+  border-radius: 8px;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: #38bdf8;
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.message {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #fca5a5;
+}
+
+footer {
+  padding: 22px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .header {
+    padding: 14px 5%;
+  }
+
+  .logo {
+    font-size: 15px;
+  }
+
+  .hero {
+    padding: 60px 7%;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .scanner-visual {
+    width: 230px;
+    height: 230px;
+  }
+
+  .scan-icon {
+    font-size: 80px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features {
+    padding: 55px 7%;
+  }
+
+  .login-card {
+    padding: 25px;
+  }
+}
